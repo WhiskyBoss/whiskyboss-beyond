@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhiskyBoss Beyond — Site #1004 · Ten Worlds, One Soul</title>
+<meta name="description" content="WhiskyBoss Beyond fuses ten unique worlds into one site sharing one soul: profile, DNA, vocabulary, tastes, rhythms and memories. Copyright © WhiskyBoss.">
+<meta name="author" content="WhiskyBoss">
+<meta name="theme-color" content="#14101f">
+<link rel="stylesheet" href="css/core.css">
+</head>
+<body>
+<div id="app" class="wb-app">
+
+  <header class="wb-nav" role="banner">
+    <a class="wb-brand" href="#/">
+      <span class="wb-brand-mark" aria-hidden="true">◐</span>
+      <span class="wb-brand-text">WhiskyBoss <strong>Beyond</strong></span>
+      <span class="wb-brand-site">site #1004</span>
+    </a>
+    <nav class="wb-nav-links" aria-label="Hub sections">
+      <a href="#/section/worlds">Worlds</a>
+      <a href="#/section/soul">Soul</a>
+      <a href="#/section/codex">Codex</a>
+      <a href="#/section/quests">Quests</a>
+      <a href="#/section/chronicle">Chronicle</a>
+      <a href="#/section/vault">Vault</a>
+      <a href="#/section/palette">Palette</a>
+      <a href="#/section/lexicon">Lexicon</a>
+      <a href="#/section/stars">Stars</a>
+      <a href="#/section/help">Help</a>
+    </nav>
+  </header>
+
+  <main class="wb-main">
+    <!-- ============================ HERO ============================ -->
+    <section class="wb-hero" aria-labelledby="hero-title">
+      <canvas id="starfield" class="wb-starfield" aria-hidden="true"></canvas>
+      <div class="wb-hero-inner">
+        <p class="wb-hero-kicker">Site #1004 · ten worlds · one soul · zero dependencies</p>
+        <h1 id="hero-title" class="wb-hero-title">WhiskyBoss Beyond</h1>
+        <p class="wb-hero-lede">
+          A mirror that learns you, a site that lives, a first contact, folded
+          geometry, a fourth dimension, senses that trespass, a machine for
+          forgetting, digital ruins, an ocean of a thousand islands, and an
+          engine that prices the future — fused into one place that remembers
+          who you are across all of them.
+        </p>
+        <p class="wb-hero-note">
+          Your soul — profile, 256-byte DNA, vocabulary, tastes, rhythms and
+          memories — is stored only in this browser (<code>localStorage</code>,
+          prefix <code>wb:</code>). Hub lore catalogues are fictional
+          (虛構) and labelled as such.
+        </p>
+        <div class="wb-hero-actions">
+          <a class="wb-btn wb-btn-primary" href="#/section/worlds">Enter the worlds ↓</a>
+          <a class="wb-btn" href="#/section/soul">Meet your soul</a>
+          <a class="wb-btn" href="#/section/quests">Quest board</a>
+        </div>
+        <div id="hero-stats" class="wb-stat-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============================ STAGE =========================== -->
+    <section id="stage" class="wb-section wb-stage" hidden aria-labelledby="stage-title">
+      <div class="wb-stage-head">
+        <h2 id="stage-title">World</h2>
+        <button id="stage-back" class="wb-btn" type="button">← Back to hub</button>
+      </div>
+      <div id="stage-body" class="wb-stage-body"></div>
+    </section>
+
+    <!-- ============================ WORLDS ========================== -->
+    <section id="worlds" class="wb-section" aria-labelledby="worlds-title">
+      <div class="wb-section-head">
+        <h2 id="worlds-title">The Ten Worlds</h2>
+        <p id="worlds-count" class="wb-dim">Loading world registry…</p>
+      </div>
+      <p class="wb-section-lede">
+        Each world is its own strange instrument, but all ten read and write
+        the same soul. Open one, and the others will know you have been.
+        Keyboard: press <kbd>1</kbd>–<kbd>0</kbd> to open a world,
+        <kbd>h</kbd> for hub, <kbd>Esc</kbd> to leave a world.
+      </p>
+      <div id="world-grid" class="wb-world-grid"></div>
+      <noscript>
+        <p class="wb-error">WhiskyBoss Beyond needs JavaScript: the worlds,
+        soul and catalogues all run locally in your browser.</p>
+      </noscript>
+    </section>
+
+    <!-- ============================= SOUL =========================== -->
+    <section id="soul" class="wb-section" aria-labelledby="soul-title">
+      <div class="wb-section-head">
+        <h2 id="soul-title">Soul Dashboard</h2>
+        <p class="wb-dim">Shared state · persisted locally · prefix <code>wb:</code></p>
+      </div>
+      <p id="soul-greeting" class="wb-section-lede">Welcome, visitor.</p>
+
+      <div class="wb-soul-grid">
+        <div class="wb-panel">
+          <h3>Profile</h3>
+          <div class="wb-inline-form">
+            <label class="wb-sr-only" for="soul-name-input">Your name</label>
+            <input id="soul-name-input" class="wb-input" type="text"
+                   maxlength="80" placeholder="Choose a name…" autocomplete="off">
+            <button id="soul-name-save" class="wb-btn wb-btn-primary" type="button">Save name</button>
+          </div>
+          <div id="soul-summary" class="wb-stat-grid wb-stat-grid-small"></div>
+          <div id="soul-level" class="wb-level"></div>
+          <div class="wb-inline-form">
+            <button id="soul-mutate" class="wb-btn" type="button">Mutate DNA ×8</button>
+            <button id="soul-reset" class="wb-btn wb-btn-danger" type="button">Reset soul</button>
+          </div>
+          <h4>Export / import</h4>
+          <p class="wb-dim">Your soul as JSON. Keep exports private — they
+             contain your memories. Import validates before replacing.</p>
+          <label class="wb-sr-only" for="soul-io">Soul JSON</label>
+          <textarea id="soul-io" class="wb-textarea" rows="5"
+                    placeholder="Exported soul JSON appears here; paste one to import."></textarea>
+          <div class="wb-inline-form">
+            <button id="soul-export" class="wb-btn" type="button">Export soul</button>
+            <button id="soul-import" class="wb-btn" type="button">Import soul</button>
+          </div>
+          <p id="soul-io-msg" class="wb-dim" aria-live="polite"></p>
+        </div>
+
+        <div class="wb-panel">
+          <h3>DNA strand</h3>
+          <p class="wb-dim">256 bytes, mutated by worlds, quests, relics and
+             your own words. Click a byte to inspect its genes. Gene lore is
+             fictional (虛構); the strand itself is yours.</p>
+          <div id="dna-stats" class="wb-chip-row"></div>
+          <div id="dna-grid" class="wb-dna-grid" role="group"
+               aria-label="Soul DNA bytes"></div>
+          <div id="gene-panel" class="wb-gene-panel"></div>
+        </div>
+
+        <div class="wb-panel">
+          <h3>Vocabulary</h3>
+          <p class="wb-dim">Words the hub has learned from you, most used first.</p>
+          <div id="vocab-list" class="wb-vocab"></div>
+          <h3>Tastes</h3>
+          <div id="taste-bars" class="wb-bars"></div>
+          <h3>Visit rhythms</h3>
+          <div id="rhythm-chart"></div>
+        </div>
+
+        <div class="wb-panel wb-panel-wide">
+          <h3>Memory ledger</h3>
+          <div class="wb-inline-form">
+            <label class="wb-sr-only" for="memory-search">Search memories</label>
+            <input id="memory-search" class="wb-input" type="search"
+                   placeholder="Search memories…" autocomplete="off">
+            <span id="memory-count" class="wb-dim"></span>
+          </div>
+          <div id="memory-list" class="wb-memory-list"></div>
+        </div>
+
+        <div class="wb-panel wb-panel-wide">
+          <h3>Lexicon analyser</h3>
+          <p class="wb-dim">Write or paste text. The hub scores it against an
+             English sentiment/taste lexicon plus fictional Beyond terms,
+             learns your vocabulary, seasons your tastes and mutates your DNA
+             a little. Nothing leaves the browser.</p>
+          <label class="wb-sr-only" for="analyzer-input">Text to analyse</label>
+          <textarea id="analyzer-input" class="wb-textarea" rows="4"
+            placeholder="e.g. A quiet amber evening, curious and hopeful, with the taste of honey and rain…"></textarea>
+          <div class="wb-inline-form">
+            <button id="analyzer-run" class="wb-btn wb-btn-primary" type="button">Analyse &amp; learn</button>
+          </div>
+          <div id="analyzer-result" class="wb-analyzer-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= CODEX ========================== -->
+    <section id="codex" class="wb-section" aria-labelledby="codex-title">
+      <div class="wb-section-head">
+        <h2 id="codex-title">Beyond Codex</h2>
+        <p id="codex-count" class="wb-dim">Fictional lore catalogue (虛構)</p>
+      </div>
+      <p class="wb-section-lede">Seven thousand invented entries covering the
+         ten worlds and the hub: histories, rituals, instruments, warnings.
+         Reading entries feeds quests and achievements.</p>
+      <div class="wb-controls" role="search">
+        <label>Search <input id="codex-q" class="wb-input" type="search"
+               placeholder="amber, threshold, census…" autocomplete="off"></label>
+        <label>World <select id="codex-world" class="wb-select"></select></label>
+        <label>Category <select id="codex-cat" class="wb-select"></select></label>
+        <label>Sort
+          <select id="codex-sort" class="wb-select">
+            <option value="id">Catalogue order</option>
+            <option value="weight">Weight</option>
+            <option value="title">Title A–Z</option>
+          </select>
+        </label>
+      </div>
+      <div id="codex-reader" class="wb-reader" aria-live="polite"></div>
+      <div id="codex-results" class="wb-card-grid"></div>
+      <div id="codex-pager"></div>
+    </section>
+
+    <!-- ============================= QUESTS ========================= -->
+    <section id="quests" class="wb-section" aria-labelledby="quests-title">
+      <div class="wb-section-head">
+        <h2 id="quests-title">Quest Board</h2>
+        <p id="quests-count" class="wb-dim">Evaluated live against your soul</p>
+      </div>
+      <p class="wb-section-lede">Four thousand quests keyed to real soul
+         metrics — visits, memories, vocabulary, mutations, worlds opened and
+         more. Claimable quests pay out in DNA and XP.</p>
+      <div class="wb-controls">
+        <label>World <select id="quests-world" class="wb-select"></select></label>
+        <label>Tier <select id="quests-tier" class="wb-select"></select></label>
+        <label>State
+          <select id="quests-filter" class="wb-select">
+            <option value="all">All quests</option>
+            <option value="claimable">Claimable now</option>
+            <option value="open">Open</option>
+            <option value="claimed">Claimed</option>
+          </select>
+        </label>
+      </div>
+      <div id="quests-results" class="wb-card-grid"></div>
+      <div id="quests-pager"></div>
+
+      <h3 class="wb-subhead">Achievement gallery</h3>
+      <p id="ach-summary" class="wb-dim">Unlocks are automatic.</p>
+      <div class="wb-controls">
+        <label>Show
+          <select id="ach-filter" class="wb-select">
+            <option value="all">All achievements</option>
+            <option value="unlocked">Unlocked</option>
+            <option value="near">Nearly there (≥50%)</option>
+            <option value="locked">Locked</option>
+          </select>
+        </label>
+      </div>
+      <div id="ach-results" class="wb-card-grid"></div>
+    </section>
+
+    <!-- =========================== CHRONICLE ======================== -->
+    <section id="chronicle" class="wb-section" aria-labelledby="chron-title">
+      <div class="wb-section-head">
+        <h2 id="chron-title">Chronicle of Beyond</h2>
+        <p id="chron-count" class="wb-dim">Fictional timeline (虛構)</p>
+      </div>
+      <p class="wb-section-lede">Three thousand two hundred invented events,
+         from 1200 BB (Before Beyond) to the present turning. Filter by world
+         or era; sort by year or impact.</p>
+      <div class="wb-controls" role="search">
+        <label>Search <input id="chron-q" class="wb-input" type="search"
+               placeholder="census, truce, omen…" autocomplete="off"></label>
+        <label>World <select id="chron-world" class="wb-select"></select></label>
+        <label>Era <select id="chron-era" class="wb-select"></select></label>
+        <label>Sort
+          <select id="chron-sort" class="wb-select">
+            <option value="year">Year</option>
+            <option value="impact">Impact</option>
+          </select>
+        </label>
+      </div>
+      <div id="chron-results" class="wb-chron-list"></div>
+      <div id="chron-pager"></div>
+    </section>
+
+    <!-- ============================= VAULT ========================== -->
+    <section id="vault" class="wb-section" aria-labelledby="vault-title">
+      <div class="wb-section-head">
+        <h2 id="vault-title">Relic Vault</h2>
+        <p id="vault-count" class="wb-dim">Fictional relics (虛構), real unlock rules</p>
+      </div>
+      <p class="wb-section-lede">Each relic is sealed behind a soul metric.
+         Meet it and the relic is yours — collection is persisted and feeds
+         further quests.</p>
+      <div class="wb-controls">
+        <label>World <select id="vault-world" class="wb-select"></select></label>
+        <label>Rarity <select id="vault-rarity" class="wb-select"></select></label>
+        <label>State
+          <select id="vault-filter" class="wb-select">
+            <option value="all">All relics</option>
+            <option value="unlockable">Unlockable now</option>
+            <option value="collected">Collected</option>
+            <option value="locked">Sealed</option>
+          </select>
+        </label>
+      </div>
+      <div id="vault-results" class="wb-card-grid"></div>
+      <div id="vault-pager"></div>
+    </section>
+
+    <!-- ============================ PALETTE ========================= -->
+    <section id="palette" class="wb-section" aria-labelledby="palette-title">
+      <div class="wb-section-head">
+        <h2 id="palette-title">Palette Laboratory</h2>
+        <p id="palette-current" class="wb-dim">540 catalogued palettes</p>
+      </div>
+      <p class="wb-section-lede">Repaint the entire hub. Your choice is saved
+         in the soul and restored on every visit.</p>
+      <div class="wb-controls" role="search">
+        <label>Search <input id="palette-q" class="wb-input" type="search"
+               placeholder="amber, silent, folded…" autocomplete="off"></label>
+        <label>Mood <select id="palette-mood" class="wb-select"></select></label>
+      </div>
+      <div id="palette-results" class="wb-card-grid wb-card-grid-small"></div>
+    </section>
+
+    <!-- ============================ LEXICON ========================= -->
+    <section id="lexicon" class="wb-section" aria-labelledby="lex-title">
+      <div class="wb-section-head">
+        <h2 id="lex-title">Lexicon Explorer</h2>
+        <p class="wb-dim">English sentiment/taste words + fictional Beyond terms (虛構)</p>
+      </div>
+      <p class="wb-section-lede">The same lexicon the analyser scores with:
+         valence, arousal, taste and domain for every entry. Beyond terms are
+         invented words for feelings the hub needed names for.</p>
+      <div class="wb-controls" role="search">
+        <label>Search <input id="lex-q" class="wb-input" type="search"
+               placeholder="word, gloss, taste…" autocomplete="off"></label>
+        <label>Domain <select id="lex-domain" class="wb-select"></select></label>
+      </div>
+      <div id="lex-results" class="wb-card-grid wb-card-grid-small"></div>
+      <div id="lex-pager"></div>
+    </section>
+
+    <!-- ============================= STARS ========================== -->
+    <section id="stars" class="wb-section" aria-labelledby="stars-title">
+      <div class="wb-section-head">
+        <h2 id="stars-title">Star Catalogue</h2>
+        <p class="wb-dim">Fictional catalogue (虛構) · projected over the hero</p>
+      </div>
+      <p class="wb-section-lede">The hero starfield is drawn from this
+         catalogue: right ascension, declination, magnitude, spectral class
+         and distance for every point of light.</p>
+      <div class="wb-controls" role="search">
+        <label>Search <input id="stars-q" class="wb-input" type="search"
+               placeholder="Alpha, Amber Shoal…" autocomplete="off"></label>
+        <label>Constellation <select id="stars-con" class="wb-select"></select></label>
+      </div>
+      <div id="stars-results" class="wb-card-grid wb-card-grid-small"></div>
+      <div id="stars-pager"></div>
+    </section>
+
+    <!-- ============================= HELP =========================== -->
+    <section id="help" class="wb-section" aria-labelledby="help-title">
+      <div class="wb-section-head">
+        <h2 id="help-title">Help &amp; Honesty</h2>
+        <p class="wb-dim">What is real, what is invented, and how it works</p>
+      </div>
+      <p class="wb-section-lede">
+        Honesty labels: hub lore, chronicle, genes, relics and stars are
+        fictional (虛構). Worlds that simulate or model label themselves
+        示意/虛構 in place. Your soul data is real, local-only, and never
+        uploaded. This is a static site with zero external dependencies.
+      </p>
+      <div id="help-results" class="wb-faq-list"></div>
+      <h3 class="wb-subhead">Glossary</h3>
+      <div class="wb-controls" role="search">
+        <label>Search glossary <input id="glossary-q" class="wb-input"
+               type="search" placeholder="soul, metric, fingerprint…"
+               autocomplete="off"></label>
+      </div>
+      <div id="glossary-results" class="wb-glossary"></div>
+      <h3 class="wb-subhead">Keyboard shortcuts</h3>
+      <ul class="wb-shortcuts">
+        <li><kbd>1</kbd>–<kbd>0</kbd> open worlds by position</li>
+        <li><kbd>h</kbd> hub · <kbd>s</kbd> soul · <kbd>c</kbd> codex ·
+            <kbd>q</kbd> quests · <kbd>?</kbd> help</li>
+        <li><kbd>Esc</kbd> leave the current world</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wb-footer">
+    <p class="wb-footer-brand">WhiskyBoss Beyond — site #1004</p>
+    <p>Copyright © WhiskyBoss. All Rights Reserved.</p>
+    <p class="wb-dim">Licensing enquiries: open a GitHub issue on this
+       repository. No part of this site may be copied, modified or
+       redistributed without permission. See <code>LICENSE</code>.</p>
+    <p class="wb-fingerprint">Fingerprint:
+       <code>WHISKYBOSS-BEYOND-1004-4AB7A3B66C1B9BBB</code></p>
+    <p class="wb-dim">Fictional lore is labelled 虛構; simulations are
+       labelled 示意/虛構. Soul data never leaves your browser.</p>
+  </footer>
+
+  <div id="toast" class="wb-toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="js/core.js"></script>
+<!-- WORLDS -->
+<script src="js/arch-data-artifacts.js"></script>
+<script src="js/arch-data-civ.js"></script>
+<script src="js/arch-data-lexicon.js"></script>
+<script src="js/arch-data-museum.js"></script>
+<script src="js/arch-data-sites.js"></script>
+<script src="js/arch-data-world.js"></script>
+<script src="js/arch-logic.js"></script>
+<script src="js/arch-excavation.js"></script>
+<script src="js/arch-research.js"></script>
+<script src="js/arch-ui.js"></script>
+<script src="js/arch-main.js"></script>
+<script src="js/contact-data-concepts.js"></script>
+<script src="js/contact-data-glyphs.js"></script>
+<script src="js/contact-data-grammar.js"></script>
+<script src="js/contact-data-scenes.js"></script>
+<script src="js/contact-data-story.js"></script>
+<script src="js/contact-morphology.js"></script>
+<script src="js/contact-phonology.js"></script>
+<script src="js/contact-core.js"></script>
+<script src="js/contact-ui.js"></script>
+<script src="js/core-data-achievements.js"></script>
+<script src="js/core-data-chronicle.js"></script>
+<script src="js/core-data-codex.js"></script>
+<script src="js/core-data-genes.js"></script>
+<script src="js/core-data-glossary.js"></script>
+<script src="js/core-data-help.js"></script>
+<script src="js/core-data-lexicon.js"></script>
+<script src="js/core-data-palettes.js"></script>
+<script src="js/core-data-quests.js"></script>
+<script src="js/core-data-relics.js"></script>
+<script src="js/core-data-stars.js"></script>
+<script src="js/core-data-titles.js"></script>
+<script src="js/forget-data-corpus.js"></script>
+<script src="js/forget-data-lexicon.js"></script>
+<script src="js/forget-data-myth.js"></script>
+<script src="js/forget-data-rules.js"></script>
+<script src="js/forget-core.js"></script>
+<script src="js/forget-ui.js"></script>
+<script src="js/fourd-data-atlas.js"></script>
+<script src="js/fourd-data-exercises.js"></script>
+<script src="js/fourd-data-geometry.js"></script>
+<script src="js/fourd-data-lessons.js"></script>
+<script src="js/fourd-data-polytopes.js"></script>
+<script src="js/fourd-logic.js"></script>
+<script src="js/fourd-ui.js"></script>
+<script src="js/living-data-ecosystem.js"></script>
+<script src="js/living-data-events.js"></script>
+<script src="js/living-data-evolution.js"></script>
+<script src="js/living-data-items.js"></script>
+<script src="js/living-data-lessons.js"></script>
+<script src="js/living-data-species.js"></script>
+<script src="js/living-data-traits.js"></script>
+<script src="js/living-logic.js"></script>
+<script src="js/living-render.js"></script>
+<script src="js/living-ui.js"></script>
+<script src="js/mirror-data-corpus.js"></script>
+<script src="js/mirror-data-decisions.js"></script>
+<script src="js/mirror-data-lexicon.js"></script>
+<script src="js/mirror-data-motifs.js"></script>
+<script src="js/mirror-data-palettes.js"></script>
+<script src="js/mirror-data-phrases.js"></script>
+<script src="js/mirror-data-questions.js"></script>
+<script src="js/mirror-data-tastes.js"></script>
+<script src="js/mirror-data-typing.js"></script>
+<script src="js/mirror-logic.js"></script>
+<script src="js/mirror-ui.js"></script>
+<script src="js/noneuclid-catalog.js"></script>
+<script src="js/noneuclid-levels-a.js"></script>
+<script src="js/noneuclid-levels-b.js"></script>
+<script src="js/noneuclid-levels-c.js"></script>
+<script src="js/noneuclid-levels-d.js"></script>
+<script src="js/noneuclid-logic.js"></script>
+<script src="js/noneuclid-render.js"></script>
+<script src="js/noneuclid-ui.js"></script>
+<script src="js/ocean-data-achievements.js"></script>
+<script src="js/ocean-data-creatures.js"></script>
+<script src="js/ocean-data-facilities.js"></script>
+<script src="js/ocean-data-hunts.js"></script>
+<script src="js/ocean-data-islands.js"></script>
+<script src="js/ocean-data-lore.js"></script>
+<script src="js/ocean-data-regions.js"></script>
+<script src="js/ocean-data-routes.js"></script>
+<script src="js/ocean-data-seasons.js"></script>
+<script src="js/ocean-data-sites.js"></script>
+<script src="js/ocean-logic.js"></script>
+<script src="js/ocean-audio.js"></script>
+<script src="js/ocean-world.js"></script>
+<script src="js/proph-01-events.js"></script>
+<script src="js/proph-02-careers.js"></script>
+<script src="js/proph-03-people.js"></script>
+<script src="js/proph-04-butterfly.js"></script>
+<script src="js/proph-05-templates.js"></script>
+<script src="js/proph-06-logic.js"></script>
+<script src="js/proph-07-ui.js"></script>
+<script src="js/syn-data-artworks.js"></script>
+<script src="js/syn-data-chords.js"></script>
+<script src="js/syn-data-color.js"></script>
+<script src="js/syn-data-instruments.js"></script>
+<script src="js/syn-data-patterns.js"></script>
+<script src="js/syn-data-pcsets.js"></script>
+<script src="js/syn-data-scales.js"></script>
+<script src="js/syn-engine.js"></script>
+<script src="js/syn-theory.js"></script>
+<script src="js/syn-audio.js"></script>
+<script src="js/syn-ui.js"></script>
+</body>
+</html>

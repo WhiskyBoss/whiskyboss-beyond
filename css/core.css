@@ -1,0 +1,228 @@
+/* WhiskyBoss Beyond — CORE styles. Copyright (c) WhiskyBoss. All Rights Reserved.
+   Fingerprint: WHISKYBOSS-BEYOND-1004-4AB7A3B66C1B9BBB
+   Palette variables (--wb-*) are repainted live by the palette lab. */
+@import url("core-hub.css");
+@import url("core-soul.css");
+@import url("core-catalog.css");
+
+:root {
+  --wb-bg: #14101f;
+  --wb-surface: #1e1830;
+  --wb-surface-2: #282040;
+  --wb-text: #f2ecdf;
+  --wb-muted: #b3a8c9;
+  --wb-accent: #e8b34b;
+  --wb-accent2: #8ad0e8;
+  --wb-border: #3d3260;
+  --wb-danger: #e86a6a;
+  --wb-good: #7fd08a;
+  --wb-radius: 14px;
+  --wb-radius-small: 8px;
+  --wb-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+  --wb-font: "Segoe UI", "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+  --wb-font-display: Georgia, "Noto Serif TC", "Songti TC", serif;
+  --wb-font-mono: "Cascadia Code", Consolas, "Noto Sans Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--wb-bg);
+  color: var(--wb-text);
+  font-family: var(--wb-font);
+  line-height: 1.55;
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+.wb-app { min-height: 100vh; display: flex; flex-direction: column; }
+.wb-main { flex: 1; width: min(1240px, 100% - 2rem); margin: 0 auto; }
+
+a { color: var(--wb-accent2); }
+a:hover { color: var(--wb-accent); }
+code, kbd { font-family: var(--wb-font-mono); font-size: 0.92em; }
+kbd {
+  background: var(--wb-surface-2);
+  border: 1px solid var(--wb-border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 0 0.35em;
+}
+h1, h2, h3 { font-family: var(--wb-font-display); line-height: 1.2; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); margin: 0; }
+h3 { font-size: 1.25rem; margin: 0 0 0.6rem; }
+h4 { margin: 0 0 0.45rem; font-size: 1.05rem; }
+p { margin: 0 0 0.8rem; }
+.wb-dim { color: var(--wb-muted); font-size: 0.92rem; }
+.wb-error { color: var(--wb-danger); }
+.wb-loading { color: var(--wb-muted); font-style: italic; padding: 1rem 0; }
+.wb-sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--wb-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------------- Nav ---------------- */
+.wb-nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.4rem;
+  padding: 0.65rem max(1rem, calc((100% - 1240px) / 2));
+  background: color-mix(in srgb, var(--wb-bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--wb-border);
+}
+.wb-brand {
+  display: inline-flex; align-items: baseline; gap: 0.5rem;
+  color: var(--wb-text); text-decoration: none; font-size: 1.15rem;
+}
+.wb-brand-mark { color: var(--wb-accent); font-size: 1.35rem; }
+.wb-brand-text strong { color: var(--wb-accent); }
+.wb-brand-site {
+  color: var(--wb-muted); font-size: 0.8rem;
+  border: 1px solid var(--wb-border); border-radius: 999px;
+  padding: 0.05rem 0.55rem;
+}
+.wb-nav-links { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin-left: auto; }
+.wb-nav-links a {
+  color: var(--wb-muted); text-decoration: none; font-size: 0.95rem;
+  padding: 0.25rem 0.1rem; border-bottom: 2px solid transparent;
+}
+.wb-nav-links a:hover { color: var(--wb-text); border-bottom-color: var(--wb-accent); }
+
+/* ---------------- Hero ---------------- */
+.wb-hero {
+  position: relative; overflow: hidden;
+  border: 1px solid var(--wb-border); border-radius: calc(var(--wb-radius) * 1.4);
+  margin-top: 1.2rem; box-shadow: var(--wb-shadow);
+  background:
+    radial-gradient(1100px 480px at 18% -10%, color-mix(in srgb, var(--wb-accent) 22%, transparent), transparent 60%),
+    radial-gradient(900px 520px at 92% 0%, color-mix(in srgb, var(--wb-accent2) 20%, transparent), transparent 55%),
+    var(--wb-surface);
+}
+.wb-starfield {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; opacity: 0.9;
+}
+.wb-hero-inner { position: relative; padding: clamp(1.6rem, 4.5vw, 3.4rem); }
+.wb-hero-kicker {
+  color: var(--wb-accent); letter-spacing: 0.14em; text-transform: uppercase;
+  font-size: 0.8rem; margin-bottom: 0.6rem;
+}
+.wb-hero-title {
+  font-size: clamp(2.6rem, 7vw, 4.6rem); margin: 0 0 0.8rem;
+  background: linear-gradient(92deg, var(--wb-text), var(--wb-accent) 62%, var(--wb-accent2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.wb-hero-lede { font-size: clamp(1.02rem, 1.8vw, 1.22rem); max-width: 62ch; }
+.wb-hero-note { color: var(--wb-muted); max-width: 68ch; font-size: 0.95rem; }
+.wb-hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.2rem 0 1.6rem; }
+
+/* ---------------- Buttons & forms ---------------- */
+.wb-btn {
+  display: inline-block; cursor: pointer; text-decoration: none;
+  background: var(--wb-surface-2); color: var(--wb-text);
+  border: 1px solid var(--wb-border); border-radius: 999px;
+  padding: 0.5rem 1.05rem; font: inherit; font-size: 0.95rem;
+  transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+}
+.wb-btn:hover { border-color: var(--wb-accent); transform: translateY(-1px); }
+.wb-btn:active { transform: translateY(0); }
+.wb-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.wb-btn-primary {
+  background: var(--wb-accent); color: #1c1503; border-color: var(--wb-accent);
+  font-weight: 600;
+}
+.wb-btn-primary:hover { background: color-mix(in srgb, var(--wb-accent) 86%, white); }
+.wb-btn-danger { border-color: var(--wb-danger); color: var(--wb-danger); }
+.wb-btn-danger:hover { background: color-mix(in srgb, var(--wb-danger) 16%, transparent); }
+.wb-btn-small { padding: 0.32rem 0.8rem; font-size: 0.88rem; }
+
+.wb-input, .wb-select, .wb-textarea {
+  background: var(--wb-bg); color: var(--wb-text);
+  border: 1px solid var(--wb-border); border-radius: var(--wb-radius-small);
+  padding: 0.5rem 0.7rem; font: inherit; font-size: 0.95rem;
+}
+.wb-input:focus, .wb-select:focus, .wb-textarea:focus {
+  border-color: var(--wb-accent); outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--wb-accent) 35%, transparent);
+}
+.wb-textarea { width: 100%; resize: vertical; }
+.wb-inline-form {
+  display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center;
+  margin: 0.7rem 0;
+}
+.wb-inline-form .wb-input { flex: 1 1 200px; }
+
+.wb-controls {
+  display: flex; flex-wrap: wrap; gap: 0.7rem 1.1rem; align-items: end;
+  margin: 0.9rem 0 1.1rem; padding: 0.9rem 1rem;
+  background: var(--wb-surface); border: 1px solid var(--wb-border);
+  border-radius: var(--wb-radius);
+}
+.wb-controls label {
+  display: flex; flex-direction: column; gap: 0.3rem;
+  font-size: 0.85rem; color: var(--wb-muted);
+}
+.wb-controls .wb-input { min-width: 210px; }
+
+/* ---------------- Sections & footer ---------------- */
+.wb-section { padding: 2.6rem 0 0.6rem; scroll-margin-top: 84px; }
+.wb-section-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.2rem;
+  border-bottom: 1px solid var(--wb-border); padding-bottom: 0.7rem;
+  margin-bottom: 0.9rem;
+}
+.wb-section-head h2::before {
+  content: "✦ "; color: var(--wb-accent); font-size: 0.75em;
+}
+.wb-section-lede { color: var(--wb-muted); max-width: 78ch; }
+.wb-subhead { margin-top: 2.2rem; }
+
+.wb-footer {
+  margin-top: 3.4rem; padding: 2rem max(1rem, calc((100% - 1240px) / 2)) 2.6rem;
+  border-top: 1px solid var(--wb-border); background: var(--wb-surface);
+  color: var(--wb-muted); font-size: 0.93rem;
+}
+.wb-footer-brand {
+  font-family: var(--wb-font-display); font-size: 1.2rem; color: var(--wb-text);
+}
+.wb-fingerprint code { color: var(--wb-accent); word-break: break-all; }
+
+/* ---------------- Toast ---------------- */
+.wb-toast {
+  position: fixed; left: 50%; bottom: 1.4rem; z-index: 90;
+  transform: translate(-50%, 160%); opacity: 0;
+  background: var(--wb-surface-2); color: var(--wb-text);
+  border: 1px solid var(--wb-accent); border-radius: 999px;
+  padding: 0.6rem 1.2rem; box-shadow: var(--wb-shadow);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  max-width: min(92vw, 640px); text-align: center; pointer-events: none;
+}
+.wb-toast-show { transform: translate(-50%, 0); opacity: 1; }
+
+@media (max-width: 720px) {
+  .wb-nav { position: static; }
+  .wb-nav-links { margin-left: 0; }
+  .wb-hero-inner { padding: 1.4rem 1.1rem; }
+  .wb-controls .wb-input { min-width: 150px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .wb-btn, .wb-toast, body { transition: none; }
+}
+
+@media print {
+  .wb-nav, .wb-hero-actions, .wb-controls, .wb-toast, .wb-btn { display: none !important; }
+  body { background: #fff; color: #111; }
+  .wb-hero, .wb-section { break-inside: avoid; }
+}
